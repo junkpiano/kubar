@@ -132,7 +132,7 @@ final class KubarCoreTests: XCTestCase {
 
         #if !os(Windows)
         let path = KubectlRunner.augmentedPath("/usr/bin:/bin:/opt/homebrew/bin", home: "/Users/me")
-        XCTAssertEqual(path, "/usr/bin:/bin:/opt/homebrew/bin:/usr/local/bin:/Users/me/google-cloud-sdk/bin:/Users/me/.local/bin")
+        XCTAssertEqual(path, "/usr/bin:/bin:/opt/homebrew/bin:/usr/local/bin:/Users/me/google-cloud-sdk/bin:/Users/me/.local/bin:/Users/me/.zerobrew/bin")
         XCTAssertTrue(KubectlRunner.augmentedPath(nil, home: "/h").hasPrefix("/opt/homebrew/bin"))
         #endif
     }
