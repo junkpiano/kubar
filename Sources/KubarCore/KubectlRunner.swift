@@ -10,7 +10,7 @@ enum KubectlRunner {
         "/opt/homebrew/bin/kubectl",
         "/usr/local/bin/kubectl",
         "/usr/bin/kubectl",
-        "\(NSHomeDirectory())/.zerobrew/bin/kubectl",
+        "/opt/zerobrew/bin/kubectl",
     ]
     static let pathSeparator: Character = ":"
     static let binaryName = "kubectl"
@@ -44,7 +44,7 @@ enum KubectlRunner {
     /// where GUI apps get the full PATH.
     static func augmentedPath(_ current: String?, home: String = NSHomeDirectory()) -> String {
         let existing = (current ?? "").split(separator: ":").map(String.init)
-        let extras = ["/opt/homebrew/bin", "/usr/local/bin", "\(home)/google-cloud-sdk/bin", "\(home)/.local/bin", "\(home)/.zerobrew/bin"]
+        let extras = ["/opt/homebrew/bin", "/usr/local/bin", "\(home)/google-cloud-sdk/bin", "\(home)/.local/bin", "/opt/zerobrew/bin"]
         return (existing + extras.filter { !existing.contains($0) }).joined(separator: ":")
     }
 
